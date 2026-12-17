@@ -26,6 +26,10 @@ def validate_entry(entry: str) -> None:
         raise ValueError(f"entry is {len(entry)} characters; limit is {MAX_CHARS}")
     if not entry.endswith("."):
         raise ValueError("entry must end with a period")
+    if entry[0] in "\"'":
+        raise ValueError("entry must not open with a quote mark")
+    if "  " in entry:
+        raise ValueError("entry must not contain double spaces")
     if entry != entry.strip():
         raise ValueError("entry must not have leading/trailing whitespace")
     for char in entry:
